@@ -8,7 +8,7 @@ WADT · Laboratorijas darbs Nr. 2 · **10. variants: Uzdevumu saraksta (ToDo) li
 
 | Students | Nosaukums | Apraksts | Ietvars | GitHub |
 |---|---|---|---|---|
-| _Vārds Uzvārds_ | Mani uzdevumi (ToDo) | Uzdevumu pārvaldības lietotne: pievienot, skatīt, atzīmēt kā izpildītu, labot un dzēst uzdevumus. Ir prioritātes, filtri, progresa josla un animācijas, un saraksts saglabājas pārlūkā. | React 19 + Vite | https://github.com/streblam/wadt-lab2-todo |
+| Alberts Malinins | Mani uzdevumi (ToDo) | Uzdevumu pārvaldības lietotne: pievienot, skatīt, atzīmēt kā izpildītu, labot un dzēst uzdevumus. Ir prioritātes, filtri, progresa josla un animācijas, un saraksts saglabājas pārlūkā. | React 19 + Vite | https://github.com/streblam/wadt-lab2-todo |
 
 ## Funkcijas
 
