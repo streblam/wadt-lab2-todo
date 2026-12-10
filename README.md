@@ -13,15 +13,16 @@ WADT · Laboratorijas darbs Nr. 2 · **10. variants: Uzdevumu saraksta (ToDo) li
 ## Funkcijas
 
 **Pamatprasības:**
-- **Pievienot** jaunu uzdevumu (poga "Pievienot" vai taustiņš Enter).
+- **Pievienot** jaunu uzdevumu (poga "Pievienot" zem ievades lauka vai taustiņš Enter).
 - **Skatīt** visus uzdevumus sarakstā.
 - **Dzēst** uzdevumu no saraksta.
 
 **Papildu iespējas:**
 - Atzīmēt uzdevumu kā izpildītu un atcelt atzīmi.
 - Labot uzdevuma tekstu: dubultklikšķis vai zīmulīša poga. Enter saglabā, Escape atceļ.
-- Prioritāte (augsta / vidēja / zema) ar krāsainu marķieri.
+- Prioritāte (augsta / vidēja / zema): pievienojot to izvēlas ar krāsainām pogām zem ievades lauka, sarakstā to rāda krāsains marķieris.
 - Filtri "Visi / Aktīvie / Izpildītie" ar skaitītājiem un poga "Notīrīt izpildītos".
+- Kārtošana ar kolonnu virsrakstiem virs saraksta: "Izpilde" (ķeksītis), "Uzdevums" un "Prioritāte". Pirmais klikšķis kārto augoši (neizpildītie vispirms / A–Z latviešu secībā / augstākā prioritāte vispirms), otrais — dilstoši, trešais atgriež sākotnējo secību (jaunākie augšā). Bultiņa rāda virzienu, un izvēle saglabājas pārlūkā.
 - Progresa josla, kas rāda izpildīto daļu procentos.
 - Saglabāšana `localStorage`, lai saraksts nepazūd pēc lapas pārlādes.
 - Gaišais un tumšais režīms pēc sistēmas iestatījuma, pielāgots arī telefoniem.
@@ -36,6 +37,7 @@ WADT · Laboratorijas darbs Nr. 2 · **10. variants: Uzdevumu saraksta (ToDo) li
 | Izpildīts | Rūtiņa "palec", parādās animēts ķeksītis, teksts tiek pārsvītrots un kļūst pelēks. |
 | Tukšs ievades lauks | Lauks nodreb, un zem tā parādās kļūdas paziņojums. |
 | Progresa josla | Josla plūstoši mainās; kad viss izpildīts, parādās uzraksts "Viss izdarīts!". |
+| Kārtošanas maiņa | Aktīvā kolonna iekrāsojas un bultiņa rāda virzienu; saraksts parādās jaunajā secībā ar to pašu pakāpenisko ieslīdēšanu kā lapas ielādē. |
 | Pogas | Hover krāsas un "piespiešanas" efekts. |
 
 Ja sistēmā ieslēgts `prefers-reduced-motion`, animācijas tiek izslēgtas.
@@ -54,7 +56,7 @@ Pēc tam atver http://localhost:5173.
 Citas komandas:
 
 ```bash
-npm test          # 15 automātiskie testi (Vitest + Testing Library)
+npm test          # 22 automātiskie testi (Vitest + Testing Library)
 npm run lint      # koda pārbaude (oxlint)
 npm run build     # produkcijas būvējums mapē dist/
 ```
@@ -66,12 +68,14 @@ src/
 ├── App.jsx                 # galvenā komponente: filtri, saraksts, tukšie stāvokļi
 ├── App.css                 # komponenšu stili un animācijas
 ├── index.css               # krāsu mainīgie, gaišais/tumšais režīms
-├── todoReducer.js          # stāvokļa loģika (add, toggle, edit, delete, clearCompleted)
+├── todoReducer.js          # stāvokļa loģika (add, toggle, edit, delete, clearCompleted) un kārtošana
 ├── hooks/useTodos.js       # useReducer + saglabāšana localStorage
+├── hooks/useSort.js        # izvēlētais kārtošanas veids, saglabāts localStorage
 ├── components/
-│   ├── TodoForm.jsx        # jauna uzdevuma forma ar validāciju
+│   ├── TodoForm.jsx        # jauna uzdevuma forma: ievade, prioritātes pogas, validācija
 │   ├── TodoItem.jsx        # viens uzdevums: atzīme, labošana, dzēšanas animācija
 │   ├── FilterBar.jsx       # filtri un "Notīrīt izpildītos"
+│   ├── SortHeader.jsx      # kolonnu virsraksti kārtošanai
 │   ├── ProgressBar.jsx     # progresa josla
 │   └── Icons.jsx           # SVG ikonas
 └── test/                   # Vitest testi

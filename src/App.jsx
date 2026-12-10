@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import FilterBar from './components/FilterBar.jsx'
 import ProgressBar from './components/ProgressBar.jsx'
+import SortHeader from './components/SortHeader.jsx'
 import TodoForm from './components/TodoForm.jsx'
 import TodoItem from './components/TodoItem.jsx'
+import { useSort } from './hooks/useSort.js'
 import { useTodos } from './hooks/useTodos.js'
-import { FILTERS } from './todoReducer.js'
+import { FILTERS, sortTodos } from './todoReducer.js'
 import './App.css'
 
 const EMPTY_TEXT = {
@@ -26,13 +28,14 @@ function formatToday() {
 export default function App() {
   const [todos, dispatch] = useTodos()
   const [filter, setFilter] = useState('all')
+  const [sort, setSort] = useSort()
 
   const counts = {
     all: todos.length,
     active: todos.filter(FILTERS.active.test).length,
     done: todos.filter(FILTERS.done.test).length,
   }
-  const visible = todos.filter(FILTERS[filter].test)
+  const visible = sortTodos(todos.filter(FILTERS[filter].test), sort)
 
   return (
     <div className="page">
@@ -58,18 +61,23 @@ export default function App() {
             {EMPTY_TEXT[filter]}
           </p>
         ) : (
-          <ul className="todo-list" aria-label="Uzdevumu saraksts">
-            {visible.map((todo, index) => (
-              <TodoItem
-                key={todo.id}
-                todo={todo}
-                index={index}
-                onToggle={(id) => dispatch({ type: 'toggle', id })}
-                onDelete={(id) => dispatch({ type: 'delete', id })}
-                onEdit={(id, text) => dispatch({ type: 'edit', id, text })}
-              />
-            ))}
-          </ul>
+          <>
+            <SortHeader sort={sort} onChange={setSort} />
+            {/* Mainot kārtošanu, saraksts parādās no jauna ar to pašu pakāpenisko
+                ieslīdēšanas animāciju kā lapas ielādē. */}
+            <ul className="todo-list" aria-label="Uzdevumu saraksts" key={`${sort.key}-${sort.dir}`}>
+              {visible.map((todo, index) => (
+                <TodoItem
+                  key={todo.id}
+                  todo={todo}
+                  index={index}
+                  onToggle={(id) => dispatch({ type: 'toggle', id })}
+                  onDelete={(id) => dispatch({ type: 'delete', id })}
+                  onEdit={(id, text) => dispatch({ type: 'edit', id, text })}
+                />
+              ))}
+            </ul>
+          </>
         )}
 
         <p className="hint">Dubultklikšķis uz uzdevuma teksta to labo. Saraksts saglabājas pārlūkā.</p>

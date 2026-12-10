@@ -2,9 +2,12 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from '../App.jsx'
+import { SORT_STORAGE_KEY } from '../hooks/useSort.js'
 import { STORAGE_KEY } from '../hooks/useTodos.js'
+import { PRIORITIES } from '../todoReducer.js'
 
-async function addTodo(user, text) {
+async function addTodo(user, text, priority) {
+  if (priority) await user.click(screen.getByRole('radio', { name: PRIORITIES[priority] }))
   await user.type(screen.getByLabelText('Jauns uzdevums'), text)
   await user.click(screen.getByRole('button', { name: 'Pievienot' }))
 }
@@ -29,6 +32,18 @@ describe('ToDo lietotne', () => {
     expect(listItems()).toHaveLength(2)
     expect(listItems()[0]).toHaveTextContent('Uzrakstīt atskaiti')
     expect(screen.getByLabelText('Jauns uzdevums')).toHaveValue('')
+  })
+
+  it('prioritāti izvēlas ar redzamām pogām zem ievades lauka', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const group = screen.getByRole('radiogroup', { name: 'Prioritāte' })
+    expect(within(group).getAllByRole('radio')).toHaveLength(3)
+    expect(within(group).getByRole('radio', { name: 'Vidēja' })).toBeChecked()
+
+    await addTodo(user, 'Svarīgs', 'high')
+    expect(within(listItems()[0]).getByText('Augsta')).toBeInTheDocument()
+    expect(within(group).getByRole('radio', { name: 'Augsta' })).toBeChecked()
   })
 
   it('tukšam uzdevumam rāda kļūdas paziņojumu', async () => {
@@ -106,5 +121,41 @@ describe('ToDo lietotne', () => {
     localStorage.setItem(STORAGE_KEY, '{nav json')
     render(<App />)
     expect(screen.getByText(/Saraksts ir tukšs/)).toBeInTheDocument()
+  })
+
+  it('kārto, klikšķinot uz kolonnu virsrakstiem, un atceras izvēli', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<App />)
+    await addTodo(user, 'Banāns', 'low')
+    await addTodo(user, 'ābols', 'high')
+    await addTodo(user, 'Citrons', 'medium')
+    await user.click(screen.getByRole('checkbox', { name: /ābols/ }))
+    const texts = () => listItems().map((li) => li.querySelector('.todo-text').textContent)
+    const header = (name) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
+
+    expect(texts()).toEqual(['Citrons', 'ābols', 'Banāns'])
+
+    await user.click(header('Uzdevums'))
+    expect(texts()).toEqual(['ābols', 'Banāns', 'Citrons'])
+    expect(header('Uzdevums')).toHaveAccessibleName('Uzdevums, kārtots: A–Z')
+
+    await user.click(header('Uzdevums'))
+    expect(texts()).toEqual(['Citrons', 'Banāns', 'ābols'])
+
+    await user.click(header('Uzdevums'))
+    expect(texts()).toEqual(['Citrons', 'ābols', 'Banāns'])
+    expect(header('Uzdevums')).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(header('Prioritāte'))
+    expect(texts()).toEqual(['ābols', 'Citrons', 'Banāns'])
+
+    await user.click(header('Izpilde'))
+    expect(texts()).toEqual(['Citrons', 'Banāns', 'ābols'])
+    expect(localStorage.getItem(SORT_STORAGE_KEY)).toBe('status:asc')
+
+    unmount()
+    render(<App />)
+    expect(header('Izpilde')).toHaveAttribute('aria-pressed', 'true')
+    expect(texts()).toEqual(['Citrons', 'Banāns', 'ābols'])
   })
 })

@@ -59,13 +59,9 @@ h1 {
   font-weight: 550;
 }
 
-.form-row {
-  display: flex;
-  gap: 8px;
-}
-
-.input,
-.select {
+.input {
+  display: block;
+  width: 100%;
   height: 40px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -74,13 +70,7 @@ h1 {
   transition: border-color var(--fast), box-shadow var(--fast);
 }
 
-.input {
-  flex: 1;
-  min-width: 0;
-}
-
-.input:focus,
-.select:focus {
+.input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
@@ -100,6 +90,97 @@ h1 {
   font-size: 0.8125rem;
   color: var(--danger);
   animation: fade-in var(--base) var(--ease-out);
+}
+
+/* Prioritātes izvēle: krāsainas "pogas" ar to pašu krāsu punktu kā sarakstā */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.priority-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.picker-label {
+  margin-right: 4px;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.chip {
+  --chip: var(--medium);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--fast), border-color var(--fast), color var(--fast),
+    transform var(--fast);
+}
+
+.chip-high {
+  --chip: var(--high);
+}
+
+.chip-low {
+  --chip: var(--low);
+}
+
+.chip:hover {
+  border-color: var(--chip);
+  color: var(--text);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chip);
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.chip:has(.chip-input:checked) {
+  border-color: var(--chip);
+  background: color-mix(in srgb, var(--chip) 14%, var(--surface));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chip:has(.chip-input:checked) .chip-dot {
+  transform: scale(1.3);
+}
+
+.chip:has(.chip-input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---------- Pogas ---------- */
@@ -289,6 +370,83 @@ h1 {
   color: var(--accent);
 }
 
+/* ---------- Kolonnu virsraksti (kārtošana) ---------- */
+
+/* Kolonnas sakrīt ar .todo-row: 4px malā, rūtiņa 22px + 12px atstarpe,
+   teksts, prioritāte 84px, darbības 2 × 32px + 2px. */
+.list-head {
+  display: flex;
+  align-items: center;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.col-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--fast), color var(--fast);
+}
+
+.col-sort:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.col-sort[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.sort-icon {
+  flex-shrink: 0;
+  opacity: 0.35;
+  transition: opacity var(--fast);
+}
+
+.col-sort:hover .sort-icon,
+.col-sort[aria-pressed='true'] .sort-icon {
+  opacity: 1;
+}
+
+/* 4px + 14px ikona = ķeksītis tieši virs 22px rūtiņu centra */
+.col-status {
+  flex-shrink: 0;
+  width: 34px;
+  gap: 1px;
+  padding: 0 0 0 4px;
+}
+
+.col-status svg {
+  flex-shrink: 0;
+}
+
+.col-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px 0 -4px;
+}
+
+.col-priority {
+  flex-shrink: 0;
+  width: 88px;
+  margin: 0 12px 0 -4px;
+}
+
+.col-actions {
+  flex-shrink: 0;
+  width: 66px;
+}
+
 /* ---------- Saraksts ---------- */
 
 .todo-list {
@@ -403,6 +561,7 @@ h1 {
 
 .priority {
   flex-shrink: 0;
+  width: 84px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -522,16 +681,13 @@ h1 {
     padding: 20px 16px 16px;
   }
 
-  .form-row {
-    flex-wrap: wrap;
-  }
-
-  .input {
-    flex-basis: 100%;
-  }
-
-  .select {
+  .form-actions .btn {
     flex: 1;
+    justify-content: center;
+  }
+
+  .picker-label {
+    flex-basis: 100%;
   }
 
   .filter-bar {
@@ -540,5 +696,28 @@ h1 {
 
   .todo-actions {
     opacity: 1;
+  }
+
+  /* Šaurā ekrānā prioritātes kolonna ir šaurāka, lai tekstam paliek vieta */
+  .priority {
+    width: 56px;
+  }
+
+  .col-priority {
+    width: 60px;
+  }
+
+  .col-priority .label-full {
+    display: none;
+  }
+}
+
+.label-short {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .col-priority .label-short {
+    display: inline;
   }
 }

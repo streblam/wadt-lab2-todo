@@ -36,3 +36,23 @@ export function PlusIcon() {
     </svg>
   )
 }
+
+const small = { ...base, width: 14, height: 14, strokeWidth: 2.5 }
+
+export function CheckIcon() {
+  return (
+    <svg {...small}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+// Bultiņa kolonnas virsrakstā: uz augšu (asc), uz leju (desc) vai abas (nav kārtots).
+export function SortIcon({ dir }) {
+  return (
+    <svg {...small} className="sort-icon">
+      {dir !== 'desc' && <path d="M8 9l4-4 4 4" />}
+      {dir !== 'asc' && <path d="M8 15l4 4 4-4" />}
+    </svg>
+  )
+}
