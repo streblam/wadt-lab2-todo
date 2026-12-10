@@ -1,0 +1,544 @@
+/* ---------- Izkārtojums ---------- */
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 24px 20px;
+  animation: card-in 400ms var(--ease-out) both;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ---------- Forma ---------- */
+
+.todo-form {
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input,
+.select {
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 0 12px;
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.input.is-shaking {
+  animation: shake 360ms var(--ease-out);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--danger);
+  animation: fade-in var(--base) var(--ease-out);
+}
+
+/* ---------- Pogas ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--fast), color var(--fast), transform var(--fast);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #10201b;
+  }
+}
+
+.btn-ghost {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--fast), color var(--fast);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Progress ---------- */
+
+.progress {
+  margin-bottom: 16px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.progress-label strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress.is-complete .progress-percent {
+  color: var(--accent);
+  font-weight: 600;
+  animation: pop 400ms var(--ease-out);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 500ms var(--ease-out);
+}
+
+/* ---------- Filtri ---------- */
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--fast), color var(--fast), box-shadow var(--fast);
+}
+
+.segment:hover {
+  color: var(--text);
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--border);
+  font-size: 0.75rem;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.segment[aria-pressed='true'] .count {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Saraksts ---------- */
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-bottom: 1px solid var(--border);
+  animation: item-in var(--base) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+.todo-item.is-leaving {
+  animation: item-out 420ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.todo-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: text;
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  transition: color var(--base), text-decoration-color var(--base);
+}
+
+.is-done .todo-text {
+  color: var(--muted);
+  text-decoration-color: currentColor;
+}
+
+.input-edit {
+  height: 32px;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0.55;
+  transition: opacity var(--fast);
+}
+
+.todo-item:hover .todo-actions,
+.todo-item:focus-within .todo-actions {
+  opacity: 1;
+}
+
+/* Pielāgota izvēles rūtiņa ar animētu ķeksīti */
+.check {
+  appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color var(--fast), border-color var(--fast);
+}
+
+.check:hover {
+  border-color: var(--accent);
+}
+
+.check::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--base) var(--ease-out);
+}
+
+.check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: pop 300ms var(--ease-out);
+}
+
+.check:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .check::after {
+    border-color: #10201b;
+  }
+}
+
+.priority {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.priority::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.priority-high {
+  color: var(--high);
+}
+
+.priority-medium {
+  color: var(--medium);
+}
+
+.priority-low {
+  color: var(--low);
+}
+
+.is-done .priority {
+  opacity: 0.5;
+}
+
+.empty {
+  margin: 0;
+  padding: 32px 8px;
+  text-align: center;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  animation: fade-in 300ms var(--ease-out);
+}
+
+/* ---------- Animācijas ---------- */
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes item-out {
+  0% {
+    opacity: 1;
+    transform: none;
+    grid-template-rows: 1fr;
+  }
+  45% {
+    opacity: 0;
+    transform: translateX(40px);
+    grid-template-rows: 1fr;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px);
+    grid-template-rows: 0fr;
+    border-bottom-color: transparent;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------- Šauri ekrāni ---------- */
+
+@media (max-width: 520px) {
+  .page {
+    padding-top: 16px;
+  }
+
+  .card {
+    padding: 20px 16px 16px;
+  }
+
+  .form-row {
+    flex-wrap: wrap;
+  }
+
+  .input {
+    flex-basis: 100%;
+  }
+
+  .select {
+    flex: 1;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .todo-actions {
+    opacity: 1;
+  }
+}
