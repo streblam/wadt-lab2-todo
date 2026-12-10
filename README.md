@@ -2,7 +2,7 @@
 
 WADT · Laboratorijas darbs Nr. 2 · **10. variants: Uzdevumu saraksta (ToDo) lietotne**
 
-![Lietotnes ekrānuzņēmums](docs/screenshot.jpg)
+![Lietotnes ekrānuzņēmums](docs/screenshot.png)
 
 ## Projekta pase
 
